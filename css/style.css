@@ -554,6 +554,35 @@ caption {
     background: var(--color-primary);
 }
 
+/* P12 Tambahkan CSS error dan status */
+.field-error,
+.form-feedback {
+    margin: 0;
+    color: #b91c1c;
+    font-weight: 700;
+}
+
+.field-error {
+    min-height: 1.4rem;
+}
+
+[aria-invalid="true"] {
+    border-color: #b91c1c;
+    box-shadow: 0 0 0 3px rgb(185 28 28 / 15%);
+}
+
+.form-feedback.success {
+    color: #166534;
+}
+
+/* P12 Tugas Mandiri butir 2: tampilan panel preferensi */
+.panel-preferensi {
+    padding: var(--space-3);
+    background: var(--color-surface-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
 /* bagian ini dihapus */
 
 /* .page {
