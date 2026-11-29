@@ -32,24 +32,31 @@ function muatNewsletter() {
 }
 
 // Tugas Mandiri butir 4: validasi email newsletter
+function validasiNewsletter() {
+  emailNewsletter.setCustomValidity("");
+  let pesan = "";
+
+  // revisi (masukan Bapak): pesan error spesifik
+  if (emailNewsletter.validity.valueMissing) pesan = "Email wajib diisi.";
+  else if (emailNewsletter.validity.typeMismatch) pesan = "Format email belum benar, contoh: nama@email.com.";
+
+  emailNewsletter.setCustomValidity(pesan);
+  emailNewsletter.setAttribute("aria-invalid", pesan ? "true" : "false");
+  newsletterError.textContent = pesan;
+  return pesan === "";
+}
+
+// revisi (masukan Bapak): validasi saat fokus pindah (blur)
+emailNewsletter.addEventListener("blur", validasiNewsletter);
+
 formNewsletter.addEventListener("submit", (event) => {
-    event.preventDefault();
+  event.preventDefault();
 
-    emailNewsletter.setCustomValidity("");
-    let pesan = "";
-
-    if (emailNewsletter.validity.valueMissing) pesan = "Email wajib diisi.";
-    else if (emailNewsletter.validity.typeMismatch) pesan = "Format email belum sesuai.";
-
-    emailNewsletter.setCustomValidity(pesan);
-    emailNewsletter.setAttribute("aria-invalid", pesan ? "true" : "false");
-    newsletterError.textContent = pesan;
-
-    if (pesan) {
-        newsletterStatus.textContent = "";
-        emailNewsletter.focus();
-        return;
-    }
+  if (!validasiNewsletter()) {
+    newsletterStatus.textContent = "";
+    emailNewsletter.focus();
+    return;
+  }
 
     simpanNewsletter(emailNewsletter.value);
     newsletterStatus.textContent = "Terima kasih, email newsletter tersimpan.";

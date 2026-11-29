@@ -1,0 +1,46 @@
+[
+    {
+        "id": "soto-tauto-ayam",
+        "nama": "Soto Tauto Ayam",
+        "kategori": "Makanan",
+        "harga": 15000,
+        "stok": 10,
+        "unggulan": true,
+        "diskonPersen": 0,
+        "deskripsi": "Soto ayam dengan kuah tauco khas Pekalongan yang gurih",
+        "gambar": "assets/images/produk-1-ayam.jpg"
+    },
+    {
+        "id": "soto-tauto-daging",
+        "nama": "Soto Tauto Daging",
+        "kategori": "Makanan",
+        "harga": 20000,
+        "stok": 5,
+        "unggulan": true,
+        "diskonPersen": 0,
+        "deskripsi": "Soto tauco dengan potongan daging sapi yang nikmat",
+        "gambar": "assets/images/produk-2-daging.jpg"
+    },
+    {
+        "id": "soto-tauto-ayam-daging",
+        "nama": "Soto Tauto Ayam + Daging",
+        "kategori": "Paket",
+        "harga": 25000,
+        "stok": 8,
+        "unggulan": false,
+        "diskonPersen": 10,
+        "deskripsi": "Kombinasi ayam dan daging sapi dalam satu porsi",
+        "gambar": "assets/images/produk-3-mix.jpg"
+    },
+    {
+        "id": "sate-telur-puyuh",
+        "nama": "Sate Telur Puyuh",
+        "kategori": "Pelengkap",
+        "harga": 3000,
+        "stok": 0,
+        "unggulan": false,
+        "diskonPersen": 0,
+        "deskripsi": "Sate telur puyuh bercita rasa gurih sebagai pendamping soto",
+        "gambar": "assets/images/produk-5-telur.jpg"
+    }
+]

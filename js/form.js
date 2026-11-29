@@ -8,10 +8,30 @@ const topikInputs = document.querySelectorAll('input[name="topik"]');
 // P12 Buat DOM selection dan helper error, Tambahkan helper pesan error.
 function getFieldError(field) {
   const validity = field.validity;
-  if (validity.valueMissing) return "Bagian ini wajib diisi.";
-  if (validity.typeMismatch) return "Format data belum sesuai.";
-  if (validity.tooShort) return `Isi minimal ${field.minLength} karakter.`;
-  if (validity.patternMismatch) return "Format belum sesuai contoh yang diminta.";
+
+ // revisi (masukan Bapak): pesan error spesifik per field
+  if (field.id === "nama") {
+    if (validity.valueMissing) return "Nama wajib diisi.";
+    if (validity.tooShort) return `Nama minimal ${field.minLength} karakter.`;
+  }
+
+  if (field.id === "email") {
+    if (validity.valueMissing) return "Email wajib diisi.";
+    if (validity.typeMismatch) return "Format email belum benar, contoh: nama@email.com.";
+  }
+
+  if (field.id === "telepon" && validity.patternMismatch) {
+    return "Format nomor telepon belum sesuai, contoh: 081234567890.";
+  }
+
+  if (field.id === "paket" && validity.valueMissing) return "Pilih paket yang diminati.";
+
+  if (field.id === "pesan") {
+    if (validity.valueMissing) return "Pesan wajib diisi.";
+    if (validity.tooShort) return `Pesan minimal ${field.minLength} karakter.`;
+  }
+
+  if (field.id === "setuju" && validity.valueMissing) return "Konfirmasi persetujuan wajib dicentang.";
 
   return "";
 }
@@ -34,15 +54,32 @@ function validasiField(field) {
   return pesan === "";
 }
 
+// revisi (masukan Bapak): validasi saat fokus pindah ke field lain (blur)
+fields.forEach((field) => {
+  field.addEventListener("blur", () => validasiField(field));
+});
+
+// tugas mandiri: pesan error untuk radio topik
+function validasiTopik() {
+  const valid = Array.from(topikInputs).some((input) => input.checked);
+  document.querySelector("#topik-error").textContent = valid ? "" : "Pilih topik pertanyaan.";
+  return valid;
+}
+
+topikInputs.forEach((input) => input.addEventListener("change", validasiTopik));
+
+// revisi (masukan Bapak): validasi topik saat fokus keluar dari grup radio
+const fieldsetTopik = document.querySelector('fieldset[aria-describedby="topik-error"]');
+fieldsetTopik.addEventListener("focusout", (event) => {
+  if (!fieldsetTopik.contains(event.relatedTarget)) validasiTopik();
+});
+
 // Terapkan Constraint Validation API dan focus management, Pada submit, tahan form jika tidak valid.
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 
   const semuaValid = fields.every((field) => validasiField(field));
-  const topikValid = Array.from(topikInputs).some((input) => input.checked);
-
-  // tugas mandiri: pesan error untuk radio topik
-  document.querySelector("#topik-error").textContent = topikValid ? "" : "Pilih salah satu topik.";
+  const topikValid = validasiTopik();
 
   if (!semuaValid || !topikValid || !form.checkValidity()) {
     formFeedback.textContent = "Periksa kembali bagian yang ditandai.";
