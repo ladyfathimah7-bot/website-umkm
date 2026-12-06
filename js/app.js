@@ -145,7 +145,7 @@ function buatElemenProduk(produk) {
         produkStatus.textContent = "Satu kartu disembunyikan dari tampilan sementara.";
     });
 
-    card.append(title, category, price, stock, removeButton); 
+    card.append(title, category, price, stock, removeButton);
     return card;
 }
 
@@ -209,7 +209,7 @@ function renderProduk(kategoriAktif = "Semua") {
     if (kategoriInfo) {
         kategoriInfo.textContent = `Kategori ${kategoriAktif} menampilkan ${statustokTampil.length} produk dari ${produkUmkm.length} total produk.`;
     }
-        
+
 
     const produkUnggulan = produkUmkm.find((produk) => produk.unggulan === true);
     if (unggulanInfo) {
@@ -217,7 +217,7 @@ function renderProduk(kategoriAktif = "Semua") {
             ? `Produk unggulan: ${produkUnggulan.nama}`
             : "Belum ada produk unggulan.";
     }
-    
+
     produkGrid.replaceChildren();
 
     if (produkTampil.length === 0) {

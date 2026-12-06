@@ -429,11 +429,11 @@ caption {
 }
 
 /* P09 Tambahkan CSS untuk output JavaScript */
-.js-product-grid {
+/* .js-product-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
     gap: var(--space-4);
-}
+} */
 
 .js-product-card {
     padding: var(--space-4);
@@ -606,6 +606,19 @@ caption {
 .catalog-status.error {
     color: #991b1b;  
     background: #fee2e2;
+}
+
+/* Selaraskan custom CSS dan hapus konflik visual */
+.btn-primary {
+    --bs-btn-bg: var(--color-primary);
+    --bs-btn-border-color: var(--color-primary);
+    --bs-btn-hover-bg: var(--color-primary-strong);
+    --bs-btn-hover-border-color: var(--color-primary-strong);
+}
+
+.product-card {
+    border-color: var(--color-border);
+    border-radius: var(--radius-md);
 }
 
 /* bagian ini dihapus */

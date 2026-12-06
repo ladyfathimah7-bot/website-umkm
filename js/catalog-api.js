@@ -43,11 +43,11 @@ async function loadProducts() {
 // Penyesuaian projek: dua function ini disalin dari js/app.js (P09-P10)
 // karena produk.html sekarang hanya memakai js/catalog-api.js
 function formatRupiah(nilai) {
-  return new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    maximumFractionDigits: 0,
-  }).format(nilai);
+    return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0,
+    }).format(nilai);
 }
 
 function statusStok(stok) {
@@ -65,8 +65,15 @@ function statusStok(stok) {
 // P13 Render products dan empat state UI
 // createProductCard dan createEmptyState berasal dari P11 (buatElemenProduk dan buatEmptyState)
 function createProductCard(product) {
-    const card = document.createElement("article");
-    card.classList.add("js-product-card");
+    // const card = document.createElement("article");
+    // card.classList.add("js-product-card");
+
+    // P14 wrapper kolom Bootstrap, kartu di dalamnya
+    const wrapper = document.createElement("article");
+    wrapper.classList.add("col-md-6", "col-lg-4");
+
+    const card = document.createElement("div");
+    card.classList.add("card", "js-product-card", "h-100");
 
     const image = document.createElement("img");
     image.src = product.gambar;
@@ -100,12 +107,16 @@ function createProductCard(product) {
     removeButton.classList.add("ghost-button");
 
     removeButton.addEventListener("click", () => {
-        card.remove();
+        // card.remove();
+        // P14: hapus wrapper, bukan card
+        wrapper.remove();    
         produkRingkasan.textContent = "Satu kartu disembunyikan dari tampilan sementara.";
     });
 
+    // P14: append image, title, category, price, stock, removeButton ke card, lalu card ke wrapper
     card.append(image, title, category, price, stock, removeButton);
-    return card;
+    wrapper.append(card);
+    return wrapper;
 }
 
 function createEmptyState(kategori) {

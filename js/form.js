@@ -9,7 +9,7 @@ const topikInputs = document.querySelectorAll('input[name="topik"]');
 function getFieldError(field) {
   const validity = field.validity;
 
- // revisi (masukan Bapak): pesan error spesifik per field
+  // revisi (masukan Bapak): pesan error spesifik per field
   if (field.id === "nama") {
     if (validity.valueMissing) return "Nama wajib diisi.";
     if (validity.tooShort) return `Nama minimal ${field.minLength} karakter.`;
@@ -149,8 +149,8 @@ function muatPreferensi() {
 
 // P12 Langkah 7 (penyesuaian projek): Hapus preferensi
 function hapusPreferensi() {
-    localStorage.removeItem(STORAGE_KEY);
-    statusPreferensi.textContent = "Preferensi dihapus.";
+  localStorage.removeItem(STORAGE_KEY);
+  statusPreferensi.textContent = "Preferensi dihapus.";
 }
 
 tombolHapus.addEventListener("click", hapusPreferensi);
