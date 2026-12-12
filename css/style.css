@@ -284,7 +284,6 @@ caption {
 }
 .nav-toggle:checked + .nav-button { color: var(--color-surface); background: var(--color-primary); }
 .nav-toggle:focus-visible + .nav-button { outline: 3px solid var(--color-focus); outline-offset: 3px; }
-.nav-toggle:checked ~ ul { display: flex; }
 
 .nav-toggle:checked ~ ul { display: flex; }
 
@@ -451,11 +450,6 @@ caption {
     font-weight: 700;
     background: #dcfce7;
     color: #166534;
-}
-
-.stock-badge.warning {
-    background: #fef3c7;
-    color: #92400e;
 }
 
 .stock-badge.empty {

@@ -7,8 +7,8 @@
     <title>Produk Soto Tauto Lani - Website UMKM</title>
 
     <!-- P14 Pasang Bootstrap CSS, Bootstrap Icons, dan JS bundle -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
 
     <link rel="stylesheet" href="css/style.css">
     <!-- P13 hubungkan catalog-api.js sebagai ES Module -->
@@ -147,7 +147,7 @@
             </div>
 
             <!-- P11  -->
-            <div class="filter-bar" aria-label="filter kategori produk">
+            <div class="filter-bar" role="group" aria-label="filter kategori produk">
                 <button type="button" class="filter-button is-active" data-filter="Semua">Semua</button>
                 <button type="button" class="filter-button" data-filter="Makanan">Makanan</button>
                 <button type="button" class="filter-button" data-filter="Paket">Paket</button>
@@ -156,7 +156,7 @@
             </div>
 
             <!-- P11 Pengayaan: Tambahkan filter stok: -->
-            <div class="filter-bar" aria-label="Filter stok produk">
+            <div class="filter-bar" role="group" aria-label="Filter stok produk">
                 <button type="button" class="filter-button is-active" data-filter-stok="Semua">Semua stok</button>
                 <button type="button" class="filter-button" data-filter-stok="Tersedia">Tersedia</button>
                 <button type="button" class="filter-button" data-filter-stok="Stok terbatas">Stok terbatas</button>
